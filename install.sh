@@ -131,8 +131,10 @@ fi
 
 echo "Checking latest release metadata..."
 META="$(curl -fsSL -H "Cache-Control: no-store" "$FEED")"
-CUR_VER="$(tr -d '[:space:]' < "$PREFIX/VERSION" 2>/dev/null || true)"
-CUR_BUILD="$(tr -d '[:space:]' < "$PREFIX/BUILD_NUMBER" 2>/dev/null || true)"
+CUR_VER=""
+[ -f "$PREFIX/VERSION" ] && CUR_VER="$(tr -d '[:space:]' < "$PREFIX/VERSION" 2>/dev/null || true)"
+CUR_BUILD=""
+[ -f "$PREFIX/BUILD_NUMBER" ] && CUR_BUILD="$(tr -d '[:space:]' < "$PREFIX/BUILD_NUMBER" 2>/dev/null || true)"
 
 eval "$(
   python3 - "$META" "$CUR_VER" "$CUR_BUILD" "$FEED" "$DEFAULT_FEED" <<'PY'
