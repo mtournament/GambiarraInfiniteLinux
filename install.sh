@@ -192,7 +192,7 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 RUN_PATH="$TMP_DIR/GambiarraInfinite-$REL_VER-linux-x64.run"
 
 echo "Downloading GambiarraInfinite $REL_VER (build #$REL_BUILD)..."
-curl -fL --progress-bar -o "$RUN_PATH" "$REL_URL"
+curl -fL --progress-bar --connect-timeout 15 --speed-limit 1024 --speed-time 30 --retry 2 -o "$RUN_PATH" "$REL_URL"
 echo "Verifying SHA-256..."
 printf '%s  %s\n' "$REL_SHA" "$RUN_PATH" | sha256sum -c -
 chmod 0755 "$RUN_PATH"
